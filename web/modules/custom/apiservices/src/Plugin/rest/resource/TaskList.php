@@ -23,9 +23,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
  *   }
  * )
  */
-class TaskList extends ResourceBase
-{
-
+class TaskList extends ResourceBase {
 	/**
 	 * The entity type manager service.
 	 *
@@ -75,8 +73,7 @@ class TaskList extends ResourceBase
 	/**
 	 * {@inheritdoc}
 	 */
-	public static function create(ContainerInterface $container, array $config, $plugin_id, $plugin_definition)
-	{
+	public static function create(ContainerInterface $container, array $config, $plugin_id, $plugin_definition) {
 		return new static(
 			$config,
 			$plugin_id,
@@ -95,8 +92,7 @@ class TaskList extends ResourceBase
 	 * @return \Symfony\Component\HttpFoundation\JsonResponse
 	 *   JSON list of tasks.
 	 */
-	public function get()
-	{
+	public function get() {
 		$currentUid = (int) $this->currentUser->id();
 		if ($currentUid === 0) {
 			return new JsonResponse([
@@ -272,8 +268,7 @@ class TaskList extends ResourceBase
 	 *
 	 * @return array|null
 	 */
-	private function userSummary($user)
-	{
+	private function userSummary($user) {
 		if (!$user) {
 			return NULL;
 		}
@@ -287,8 +282,7 @@ class TaskList extends ResourceBase
 		];
 	}
 
-	public function post(Request $request)
-	{
+	public function post(Request $request) {
 		if ($this->currentUser->isAnonymous()) {
 			return new JsonResponse([
 				'status' => 'Error',

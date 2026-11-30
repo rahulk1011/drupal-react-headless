@@ -22,8 +22,7 @@ use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
  *   }
  * )
  */
-class UserDashboard extends ResourceBase
-{
+class UserDashboard extends ResourceBase {
 
 	/**
 	 * The current account.
@@ -59,8 +58,7 @@ class UserDashboard extends ResourceBase
 	/**
 	 * {@inheritdoc}
 	 */
-	public static function create(ContainerInterface $container, array $config, $plugin_id, $plugin_definition)
-	{
+	public static function create(ContainerInterface $container, array $config, $plugin_id, $plugin_definition) {
 		return new static(
 			$config,
 			$plugin_id,
@@ -80,8 +78,7 @@ class UserDashboard extends ResourceBase
 	 *
 	 * @throws \Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException
 	 */
-	public function get()
-	{
+	public function get() {
 		if ($this->currentUser->isAnonymous()) {
 			throw new AccessDeniedHttpException('Authenticated user access required to see the dashboard details.');
 		}
@@ -253,8 +250,7 @@ class UserDashboard extends ResourceBase
 	/**
 	 * Helper to collect all users assigned to tasks under a specific project ID.
 	 */
-	private function getTaskAssigneesByProject($project_id)
-	{
+	private function getTaskAssigneesByProject($project_id) {
 		$node_storage = $this->entityTypeManager->getStorage('node');
 
 		$task_nids = $node_storage->getQuery()
@@ -298,8 +294,7 @@ class UserDashboard extends ResourceBase
 	/**
 	 * Helper to fetch user details from an entity reference field on a node.
 	 */
-	private function getUserInfo($node, $field_name)
-	{
+	private function getUserInfo($node, $field_name) {
 		$info = ['name' => '', 'email' => ''];
 
 		if ($node->hasField($field_name) && !$node->get($field_name)->isEmpty()) {

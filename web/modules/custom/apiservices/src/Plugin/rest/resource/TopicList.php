@@ -24,8 +24,7 @@ use Drupal\Core\File\FileSystemInterface;
  * )
  */
 
-class TopicList extends ResourceBase
-{
+class TopicList extends ResourceBase {
 	/**
 	 * A current user instance which is logged in the session.
 	 * @var \Drupal\Core\Session\AccountProxyInterface
@@ -35,8 +34,7 @@ class TopicList extends ResourceBase
 	/**
 	 * Constructs a Drupal\rest\Plugin\ResourceBase object.
 	 */
-	public function __construct(array $config, $module_id, $module_definition, array $serializer_formats, LoggerInterface $logger, AccountProxyInterface $current_user)
-	{
+	public function __construct(array $config, $module_id, $module_definition, array $serializer_formats, LoggerInterface $logger, AccountProxyInterface $current_user) {
 		parent::__construct($config, $module_id, $module_definition, $serializer_formats, $logger);
 		$this->loggedUser = $current_user;
 	}
@@ -44,8 +42,7 @@ class TopicList extends ResourceBase
 	/**
 	 * {@inheritdoc}
 	 */
-	public static function create(ContainerInterface $container, array $config, $module_id, $module_definition)
-	{
+	public static function create(ContainerInterface $container, array $config, $module_id, $module_definition) {
 		return new static(
 			$config,
 			$module_id,
@@ -59,8 +56,7 @@ class TopicList extends ResourceBase
 	/*
    * Get All Topiclist API
    */
-	public function get(Request $request)
-	{
+	public function get(Request $request) {
 		try {
 			$langcode = $request?->query->get('langcode', \Drupal::languageManager()
 				->getCurrentLanguage()
@@ -110,8 +106,7 @@ class TopicList extends ResourceBase
 	 * Creates a new topic_list "topic" node with required image file upload. Admin-only.
 	 * Route: POST /api/add-topic
 	 */
-	public function post(Request $request)
-	{
+	public function post(Request $request) {
 		if ($this->loggedUser->isAnonymous() || !in_array('administrator', $this->loggedUser->getRoles(), TRUE)) {
 			return new JsonResponse([
 				'status' => 'Error',
@@ -216,8 +211,7 @@ class TopicList extends ResourceBase
 	/**
 	 * Returns a JSON error response for an exception.
 	 */
-	private function exception_error_msg($message)
-	{
+	private function exception_error_msg($message) {
 		$this->logger->error($message);
 		return new JsonResponse([
 			'status' => 'Error',
