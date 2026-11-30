@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\Request;
  * Provides a resource to get view modes by entity and bundle.
  * @RestResource(
  *   id = "eventlist_rest",
- *   label = @Translation("Eventlist API"),
+ *   label = @Translation("Event List API"),
  *   uri_paths = {
  *     "canonical" = "/api/v1/eventlist",
  *     "create" = "/api/v1/add-event"
