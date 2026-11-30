@@ -24,8 +24,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
  *   }
  * )
  */
-class UserLogin extends ResourceBase
-{
+class UserLogin extends ResourceBase {
 
 	/**
 	 * The user storage service.
@@ -98,8 +97,7 @@ class UserLogin extends ResourceBase
 	/**
 	 * {@inheritdoc}
 	 */
-	public static function create(ContainerInterface $container, array $config, $plugin_id, $plugin_definition)
-	{
+	public static function create(ContainerInterface $container, array $config, $plugin_id, $plugin_definition) {
 		return new static(
 			$config,
 			$plugin_id,
@@ -122,8 +120,7 @@ class UserLogin extends ResourceBase
 	 * @return \Symfony\Component\HttpFoundation\JsonResponse
 	 *   The API response containing user details and tokens.
 	 */
-	public function post(Request $request)
-	{
+	public function post(Request $request) {
 		try {
 			$content = $request->getContent();
 			$params = json_decode($content, TRUE);
@@ -217,8 +214,7 @@ class UserLogin extends ResourceBase
 	 * @param \Drupal\user\UserInterface $user
 	 *   The user entity.
 	 */
-	protected function userLoginFinalize(UserInterface $user)
-	{
+	protected function userLoginFinalize(UserInterface $user) {
 		user_login_finalize($user);
 	}
 
@@ -231,8 +227,7 @@ class UserLogin extends ResourceBase
 	 * @return \Symfony\Component\HttpFoundation\JsonResponse
 	 *   JSON error response.
 	 */
-	private function handleException(\Exception $exception)
-	{
+	private function handleException(\Exception $exception) {
 		$this->logger->error($exception->getMessage());
 		return new JsonResponse([
 			'status' => 'Error',

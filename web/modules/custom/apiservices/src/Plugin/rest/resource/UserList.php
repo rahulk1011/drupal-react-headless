@@ -20,8 +20,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
  *   }
  * )
  */
-class UserList extends ResourceBase
-{
+class UserList extends ResourceBase {
 	/**
 	 * The entity type manager service.
 	 *
@@ -53,8 +52,7 @@ class UserList extends ResourceBase
 	/**
 	 * {@inheritdoc}
 	 */
-	public static function create(ContainerInterface $container, array $config, $plugin_id, $plugin_definition)
-	{
+	public static function create(ContainerInterface $container, array $config, $plugin_id, $plugin_definition) {
 		return new static(
 			$config,
 			$plugin_id,
@@ -72,8 +70,7 @@ class UserList extends ResourceBase
 	 * @return \Symfony\Component\HttpFoundation\JsonResponse
 	 *   JSON list of active users, sorted by name.
 	 */
-	public function get()
-	{
+	public function get() {
 		if ($this->currentUser->isAnonymous()) {
 			return new JsonResponse([
 				'status' => 'Error',
