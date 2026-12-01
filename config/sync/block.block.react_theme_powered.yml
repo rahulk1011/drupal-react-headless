@@ -1,0 +1,22 @@
+uuid: 96673413-4524-4086-9ef8-a3701e8e8ef3
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - react_theme
+_core:
+  default_config_hash: eYL19CLDyinGTWYQfBD1DswWzglEotE_kHnHx3AxTXM
+id: react_theme_powered
+theme: react_theme
+region: footer
+weight: -7
+provider: null
+plugin: system_powered_by_block
+settings:
+  id: system_powered_by_block
+  label: 'Powered by Drupal'
+  label_display: '0'
+  provider: system
+visibility: {  }

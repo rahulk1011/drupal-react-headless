@@ -1,0 +1,22 @@
+uuid: 5060744d-c8b0-4157-abbf-e6c1ad9e2d09
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.project_tracker
+id: node.project_tracker.sticky
+field_name: sticky
+entity_type: node
+bundle: project_tracker
+label: 'Sticky at top of lists'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

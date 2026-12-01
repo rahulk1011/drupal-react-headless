@@ -1,0 +1,51 @@
+uuid: e4607fde-f8a7-49f1-9f02-ad2b15afa154
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.client_testimonial.field_client_name
+    - field.field.node.client_testimonial.field_content_image
+    - field.field.node.client_testimonial.field_description
+    - node.type.client_testimonial
+  module:
+    - image
+    - text
+    - user
+id: node.client_testimonial.default
+targetEntityType: node
+bundle: client_testimonial
+mode: default
+content:
+  field_client_name:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_content_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  langcode: true

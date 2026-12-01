@@ -1,0 +1,18 @@
+uuid: 491bba55-ea43-40fd-8aae-404f9170fd65
+langcode: en
+status: true
+dependencies:
+  module:
+    - apiservices
+    - serialization
+    - user
+id: client_list_rest
+plugin_id: client_list_rest
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie

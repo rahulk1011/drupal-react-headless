@@ -1,0 +1,23 @@
+uuid: 94ccc950-8870-4ec1-8fe8-18569f274c9d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_severity
+    - node.type.project_tracker
+  module:
+    - options
+id: node.project_tracker.field_severity
+field_name: field_severity
+entity_type: node
+bundle: project_tracker
+label: Severity
+description: ''
+required: true
+translatable: false
+default_value:
+  -
+    value: low
+default_value_callback: ''
+settings: {  }
+field_type: list_string

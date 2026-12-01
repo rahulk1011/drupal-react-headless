@@ -1,0 +1,36 @@
+uuid: 272ba13f-4f9d-47f6-a825-8be87040d2c9
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.project_tracker
+    - node.type.topic_list
+  module:
+    - language
+    - node
+id: content_url_alias
+label: 'Content URL Alias'
+type: 'canonical_entities:node'
+pattern: '/[node:title]'
+selection_criteria:
+  c25c192f-5612-482f-99e6-48cf1c3dfce8:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      project_tracker: project_tracker
+      topic_list: topic_list
+  4965fa27-3b3d-4805-9a6e-f07703520b85:
+    id: language
+    negate: false
+    context_mapping:
+      language: 'node:langcode:language'
+    langcodes:
+      en: en
+      de: de
+selection_logic: and
+weight: -10
+relationships:
+  'node:langcode:language':
+    label: Language

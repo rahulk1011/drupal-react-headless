@@ -1,0 +1,19 @@
+uuid: d795f924-955f-4373-9dbf-0b6735d75878
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_client_name
+    - node.type.client_testimonial
+id: node.client_testimonial.field_client_name
+field_name: field_client_name
+entity_type: node
+bundle: client_testimonial
+label: 'Client Name'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

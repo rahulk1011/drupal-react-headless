@@ -1,0 +1,18 @@
+uuid: c17c0043-a0bf-4d75-a426-527156ed82c8
+langcode: en
+status: true
+dependencies:
+  module:
+    - apiservices
+    - serialization
+    - user
+id: user_dashboard_rest
+plugin_id: user_dashboard_rest
+granularity: resource
+configuration:
+  methods:
+    - GET
+  formats:
+    - json
+  authentication:
+    - cookie

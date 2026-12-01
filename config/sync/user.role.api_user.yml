@@ -1,0 +1,19 @@
+uuid: 3e678aa5-10a6-4920-967b-f697dd2c6e49
+langcode: en
+status: true
+dependencies:
+  config:
+    - rest.resource.eventdelete_rest
+    - rest.resource.eventedit_rest
+    - rest.resource.eventlist_rest
+  module:
+    - rest
+id: api_user
+label: 'API User'
+weight: 7
+is_admin: false
+permissions:
+  - 'restful get eventlist_rest'
+  - 'restful post eventdelete_rest'
+  - 'restful post eventedit_rest'
+  - 'restful post eventlist_rest'

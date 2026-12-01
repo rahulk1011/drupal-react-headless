@@ -1,0 +1,25 @@
+uuid: f8545c66-e06b-48a7-9284-916b82a51f3e
+langcode: en
+status: true
+dependencies: {  }
+id: api_auth
+name: api_auth
+description: 'API Auth'
+grant_types:
+  client_credentials:
+    status: false
+    description: ''
+  authorization_code:
+    status: false
+    description: ''
+  refresh_token:
+    status: false
+    description: ''
+  password:
+    status: true
+    description: ''
+umbrella: false
+parent: _none
+granularity_id: role
+granularity_configuration:
+  role: api_user
