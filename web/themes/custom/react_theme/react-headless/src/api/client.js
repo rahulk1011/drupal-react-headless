@@ -154,12 +154,15 @@ export const registerUser = async (userData) => {
 };
 
 // User & Dashboard Services
-export const getLanguages = async () => API_URL.get("/api/language-list?_format=json");
-export const userDashboard = async () => API_URL.get("/api/user-dashboard?_format=json");
+export const getLanguages = async () =>
+  API_URL.get("/api/language-list?_format=json");
+export const userDashboard = async () =>
+  API_URL.get("/api/user-dashboard?_format=json");
 export const getUsers = async () => API_URL.get("/api/user-list?_format=json");
 
 // Topics
-export const getTopics = async (langcode = "en") => API_URL.get("/api/topiclist", { params: { _format: "json", langcode } });
+export const getTopics = async (langcode = "en") =>
+  API_URL.get("/api/topiclist", { params: { _format: "json", langcode } });
 
 export const addTopic = async (topicData) => {
   const payload = {
@@ -177,7 +180,8 @@ export const addTopic = async (topicData) => {
 // Tasks
 export const getTasks = async () => API_URL.get("/api/task-list?_format=json");
 
-export const getTaskById = async (id) => API_URL.get(`/api/task/${id}?_format=json`);
+export const getTaskById = async (id) =>
+  API_URL.get(`/api/task/${id}?_format=json`);
 
 export const updateTask = async (id, taskData) => {
   const payload = {
@@ -204,9 +208,11 @@ export const addTask = async (taskData) => {
 };
 
 // Projects & Clients
-export const getClientList = async () => API_URL.get("/api/client-list?_format=json");
+export const getClientList = async () =>
+  API_URL.get("/api/client-list?_format=json");
 
-export const getProjectDetails = async () => API_URL.get("/api/project-details?_format=json");
+export const getProjectDetails = async () =>
+  API_URL.get("/api/project-details?_format=json");
 
 export const addProject = async (projectData) => {
   const payload = {
@@ -227,12 +233,13 @@ export const addProject = async (projectData) => {
 };
 
 // Client Testimonials
-export const getTestimonials = async () => API_URL.get("/api/testimonials?_format=json");
+export const getTestimonials = async () =>
+  API_URL.get("/api/testimonials?_format=json");
 
 export const addTestimonial = async (testimonialData) => {
   const payload = {
     title: testimonialData.title || "",
-		client_name: testimonialData.client_name || "",
+    client_name: testimonialData.client_name || "",
     description: testimonialData.description || "",
     image: testimonialData.image || "",
     image_name: testimonialData.image_name || "testimonial_image.jpg",
@@ -240,5 +247,9 @@ export const addTestimonial = async (testimonialData) => {
 
   return API_URL.post("/api/add-testimonial?_format=json", payload);
 };
+
+// Event List
+export const getEventList = async () =>
+  API_URL.get("/api/v1/eventlist?_format=json");
 
 export default API_URL;
