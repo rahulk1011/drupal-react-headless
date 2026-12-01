@@ -1,0 +1,18 @@
+uuid: be852408-1713-43b7-82da-f827105b308e
+langcode: en
+status: true
+dependencies:
+  module:
+    - apiauth
+    - serialization
+    - simple_oauth
+id: eventedit_rest
+plugin_id: eventedit_rest
+granularity: resource
+configuration:
+  methods:
+    - POST
+  formats:
+    - json
+  authentication:
+    - oauth2

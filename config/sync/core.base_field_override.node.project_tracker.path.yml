@@ -1,0 +1,20 @@
+uuid: 9d4be453-de9e-4fb0-9be3-b6790c87f304
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.project_tracker
+  module:
+    - path
+id: node.project_tracker.path
+field_name: path
+entity_type: node
+bundle: project_tracker
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path

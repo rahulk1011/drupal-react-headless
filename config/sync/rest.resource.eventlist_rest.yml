@@ -1,0 +1,19 @@
+uuid: 7eacfd77-331a-4646-ae67-565e152ebf4d
+langcode: en
+status: true
+dependencies:
+  module:
+    - apiauth
+    - serialization
+    - simple_oauth
+id: eventlist_rest
+plugin_id: eventlist_rest
+granularity: resource
+configuration:
+  methods:
+    - GET
+    - POST
+  formats:
+    - json
+  authentication:
+    - oauth2

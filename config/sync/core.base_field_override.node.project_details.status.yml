@@ -1,0 +1,22 @@
+uuid: c7ca2e70-2231-4940-a1f8-abcf4ce6ac9d
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.project_details
+id: node.project_details.status
+field_name: status
+entity_type: node
+bundle: project_details
+label: Published
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

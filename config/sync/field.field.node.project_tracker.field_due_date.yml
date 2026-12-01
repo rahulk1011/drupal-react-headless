@@ -1,0 +1,21 @@
+uuid: c1e816de-4a38-45fd-97d8-c5333dd1ed72
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_due_date
+    - node.type.project_tracker
+  module:
+    - datetime
+id: node.project_tracker.field_due_date
+field_name: field_due_date
+entity_type: node
+bundle: project_tracker
+label: 'Due Date'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime
