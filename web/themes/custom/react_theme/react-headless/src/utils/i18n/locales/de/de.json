@@ -144,7 +144,8 @@
 	"client" : {
 		"clientListTitle": "Kundenliste",
 		"clientTestimonialTitle": "Kundenstimmen",
-		"noClientsFound": "Keine Kunden gefunden."
+		"noClientsFound": "Keine Kunden gefunden.",
+		"eventListTitle": "Kommende Veranstaltungen"
 	},
 
 	"testimonial": {
@@ -227,6 +228,7 @@
     "topicsError": "Themen konnten nicht geladen werden.",
     "clientsError": "Kunden konnten nicht geladen werden.",
     "testimonialsError": "Referenzen konnten nicht geladen werden.",
+    "eventsError": "Veranstaltungen konnten nicht geladen werden.",
     "trendingError": "Trendende Themen konnten nicht geladen werden.",
     "dashboardError": "Dashboard-Details konnten nicht geladen werden.",
     "tasksError": "Aufgaben konnten nicht geladen werden.",

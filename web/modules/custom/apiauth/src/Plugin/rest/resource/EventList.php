@@ -55,13 +55,6 @@ class EventList extends ResourceBase {
    * Get All Events API
    */
 	public function get() {
-		if ($this->loggedUser->isAnonymous()) {
-			return new JsonResponse([
-				'status' => 'Error',
-				'message' => 'Authentication required to create tasks.',
-			], 403);
-		}
-
 		try {
 			$event_nids = \Drupal::entityQuery('node')
 				->accessCheck(TRUE)
