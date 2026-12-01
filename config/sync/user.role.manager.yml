@@ -1,0 +1,9 @@
+uuid: ff112169-9cae-444d-aae6-5a73bdfa00e8
+langcode: en
+status: true
+dependencies: {  }
+id: manager
+label: Manager
+weight: 6
+is_admin: false
+permissions: {  }

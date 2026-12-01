@@ -144,7 +144,8 @@
 	"client" : {
 		"clientListTitle": "Client List",
 		"clientTestimonialTitle": "Client Testimonials",
-		"noClientsFound": "No Clients Found."
+		"noClientsFound": "No Clients Found.",
+		"eventListTitle": "Upcoming Events"
 	},
 
 	"testimonial": {
@@ -227,6 +228,7 @@
     "topicsError": "Topics could not be loaded.",
     "clientsError": "Clients could not be loaded.",
     "testimonialsError": "Testimonials could not be loaded.",
+    "eventsError": "Events could not be loaded.",
     "trendingError": "Trending topics could not be loaded.",
     "dashboardError": "Dashboard details could not be loaded.",
     "tasksError": "Tasks could not be loaded.",

@@ -1,0 +1,19 @@
+uuid: b4aa52a1-962e-43b4-81ca-b27d0fac7501
+langcode: en
+status: true
+dependencies:
+  module:
+    - apiservices
+    - serialization
+    - user
+id: testimonials_rest
+plugin_id: testimonials_rest
+granularity: resource
+configuration:
+  methods:
+    - GET
+    - POST
+  formats:
+    - json
+  authentication:
+    - cookie

@@ -1,0 +1,11 @@
+uuid: 0b10aa34-7205-485f-af2b-349466fd67e1
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.client_testimonial
+id: node.client_testimonial
+target_entity_type_id: node
+target_bundle: client_testimonial
+default_langcode: site_default
+language_alterable: false

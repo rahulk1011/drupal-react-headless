@@ -20,8 +20,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
  *   }
  * )
  */
-class ClientList extends ResourceBase
-{
+class ClientList extends ResourceBase {
 	/**
 	 * The entity type manager service.
 	 *
@@ -56,8 +55,7 @@ class ClientList extends ResourceBase
 	/**
 	 * {@inheritdoc}
 	 */
-	public static function create(ContainerInterface $container, array $config, $plugin_id, $plugin_definition)
-	{
+	public static function create(ContainerInterface $container, array $config, $plugin_id, $plugin_definition) {
 		return new static(
 			$config,
 			$plugin_id,
@@ -75,8 +73,7 @@ class ClientList extends ResourceBase
 	 *
 	 * @return \Symfony\Component\HttpFoundation\JsonResponse
 	 */
-	public function get(): JsonResponse
-	{
+	public function get(): JsonResponse {
 		try {
 			$currentUid = (int) $this->currentUser->id();
 			$isAnonymous = $this->currentUser->isAnonymous();
@@ -215,8 +212,7 @@ class ClientList extends ResourceBase
 	 *
 	 * @return \Symfony\Component\HttpFoundation\JsonResponse
 	 */
-	private function exception_error_msg($message)
-	{
+	private function exception_error_msg($message) {
 		$this->logger->error($message);
 		return new JsonResponse([
 			'status' => 'Error',

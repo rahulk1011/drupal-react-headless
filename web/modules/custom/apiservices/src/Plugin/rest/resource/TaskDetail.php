@@ -28,8 +28,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
  *   }
  * )
  */
-class TaskDetail extends ResourceBase
-{
+class TaskDetail extends ResourceBase {
 
 	/**
 	 * The entity type manager service.
@@ -62,8 +61,7 @@ class TaskDetail extends ResourceBase
 	/**
 	 * {@inheritdoc}
 	 */
-	public static function create(ContainerInterface $container, array $config, $plugin_id, $plugin_definition)
-	{
+	public static function create(ContainerInterface $container, array $config, $plugin_id, $plugin_definition) {
 		return new static(
 			$config,
 			$plugin_id,
@@ -85,8 +83,7 @@ class TaskDetail extends ResourceBase
 	 *
 	 * @return \Drupal\node\NodeInterface|\Symfony\Component\HttpFoundation\JsonResponse
 	 */
-	private function loadOwnedTask($id)
-	{
+	private function loadOwnedTask($id) {
 		if ($this->currentUser->isAnonymous()) {
 			return new JsonResponse([
 				'status' => 'Error',
@@ -111,8 +108,7 @@ class TaskDetail extends ResourceBase
 	 *
 	 * @return array|null
 	 */
-	private function userSummary($user)
-	{
+	private function userSummary($user) {
 		if (!$user) {
 			return NULL;
 		}
@@ -131,8 +127,7 @@ class TaskDetail extends ResourceBase
 	 * Route: GET /api/task/{id}?_format=json
 	 * @return \Symfony\Component\HttpFoundation\JsonResponse
 	 */
-	public function get($id)
-	{
+	public function get($id) {
 		try {
 			$node = $this->loadOwnedTask($id);
 			if ($node instanceof JsonResponse) {
@@ -167,8 +162,7 @@ class TaskDetail extends ResourceBase
 	 * Route: POST /api/task/{id}?_format=json
 	 * @return \Symfony\Component\HttpFoundation\JsonResponse
 	 */
-	public function post($id, Request $request)
-	{
+	public function post($id, Request $request) {
 		$node = $this->loadOwnedTask($id);
 		if ($node instanceof JsonResponse) {
 			return $node;

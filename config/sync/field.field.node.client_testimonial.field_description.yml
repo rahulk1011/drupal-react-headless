@@ -1,0 +1,22 @@
+uuid: 2c241c31-a6d2-4f10-a8d3-71e2c3efc712
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_description
+    - node.type.client_testimonial
+  module:
+    - text
+id: node.client_testimonial.field_description
+field_name: field_description
+entity_type: node
+bundle: client_testimonial
+label: Description
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

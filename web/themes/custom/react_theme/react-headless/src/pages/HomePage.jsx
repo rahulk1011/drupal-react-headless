@@ -1,6 +1,7 @@
 import TopicList from "../components/topics/TopicList";
 import ClientList from "../components/common/ClientList";
 import Testimonials from "../components/common/Testimonials";
+import EventList from "../components/common/EventList";
 import { useTranslation } from "react-i18next";
 
 export default function HomePage() {
@@ -8,12 +9,11 @@ export default function HomePage() {
 
   return (
     <div className="home-page">
-      <h1 className="home-page-title">
-        {t("app.welcomeHeading")}
-      </h1>
+      <h1 className="home-page-title">{t("app.welcomeHeading")}</h1>
       <TopicList />
-			<ClientList />
-			<Testimonials />
+      <ClientList />
+      <Testimonials />
+      <EventList />
     </div>
   );
 }

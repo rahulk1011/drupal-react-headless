@@ -1,0 +1,38 @@
+uuid: 658fddf2-9d7e-4aca-ab48-60d51c790d04
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_content_image
+    - node.type.topic_list
+  module:
+    - image
+id: node.topic_list.field_content_image
+field_name: field_content_image
+entity_type: node
+bundle: topic_list
+label: 'Content Image'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: '[date:custom:Y]-[date:custom:m]'
+  file_extensions: 'png gif jpg jpeg webp'
+  max_filesize: '200 KB'
+  max_resolution: ''
+  min_resolution: ''
+  alt_field: true
+  alt_field_required: true
+  title_field: false
+  title_field_required: false
+  default_image:
+    uuid: ''
+    alt: ''
+    title: ''
+    width: null
+    height: null
+field_type: image

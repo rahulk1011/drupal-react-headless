@@ -25,8 +25,7 @@ use Drupal\Core\File\FileSystemInterface;
  * )
  */
 
-class Testimonials extends ResourceBase
-{
+class Testimonials extends ResourceBase {
 	/**
 	 * A current user instance which is logged in the session.
 	 * @var \Drupal\Core\Session\AccountProxyInterface
@@ -49,8 +48,7 @@ class Testimonials extends ResourceBase
 	 *   A currently logged user instance.
 	 */
 
-	public function __construct(array $config, $module_id, $module_definition, array $serializer_formats, LoggerInterface $logger, AccountProxyInterface $current_user)
-	{
+	public function __construct(array $config, $module_id, $module_definition, array $serializer_formats, LoggerInterface $logger, AccountProxyInterface $current_user) {
 		parent::__construct($config, $module_id, $module_definition, $serializer_formats, $logger);
 		$this->loggedUser = $current_user;
 	}
@@ -58,8 +56,7 @@ class Testimonials extends ResourceBase
 	/**
 	 * {@inheritdoc}
 	 */
-	public static function create(ContainerInterface $container, array $config, $module_id, $module_definition)
-	{
+	public static function create(ContainerInterface $container, array $config, $module_id, $module_definition) {
 		return new static(
 			$config,
 			$module_id,
@@ -73,8 +70,7 @@ class Testimonials extends ResourceBase
 	/*
     * Get All Testimonials API
     */
-	public function get(Request $request)
-	{
+	public function get(Request $request) {
 		try {
 			$testimonial_nids = \Drupal::entityQuery('node')
 				->accessCheck(TRUE)
@@ -87,7 +83,7 @@ class Testimonials extends ResourceBase
 
 			foreach ($testimonial_nodes as $node) {
 				$testimonial_fid = $node->get('field_content_image')->target_id;
-        $testimonial_image = File::load($testimonial_fid);
+				$testimonial_image = File::load($testimonial_fid);
 
 				$testimonial_data[] = [
 					'id' => $node->id(),
@@ -112,8 +108,7 @@ class Testimonials extends ResourceBase
 	 * Creates a new client_testimonial "testimonial" node with required image file upload. Admin-only.
 	 * Route: POST /api/add-testimonial
 	 */
-	public function post(Request $request)
-	{
+	public function post(Request $request) {
 		if ($this->loggedUser->isAnonymous() || !in_array('administrator', $this->loggedUser->getRoles(), TRUE)) {
 			return new JsonResponse([
 				'status' => 'Error',
@@ -130,7 +125,7 @@ class Testimonials extends ResourceBase
 			$image_name = trim($data['image_name'] ?? 'testimonial.jpg');
 
 			// Validate mandatory fields
-			if (empty($title) || empty($client_name) || empty($description) || empty($base64_image) ) {
+			if (empty($title) || empty($client_name) || empty($description) || empty($base64_image)) {
 				return new JsonResponse([
 					'status' => 'Error',
 					'message' => 'Missing required fields: Title, Client Name, Description and Image are mandatory.',
@@ -217,8 +212,7 @@ class Testimonials extends ResourceBase
 	 *
 	 * @return \Symfony\Component\HttpFoundation\JsonResponse
 	 */
-	private function exception_error_msg($message)
-	{
+	private function exception_error_msg($message) {
 		$this->logger->error($message);
 		return new JsonResponse([
 			'status' => 'Error',
