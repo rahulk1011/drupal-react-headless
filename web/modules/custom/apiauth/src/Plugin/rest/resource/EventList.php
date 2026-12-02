@@ -16,7 +16,7 @@ use Symfony\Component\HttpFoundation\Request;
  *   id = "eventlist_rest",
  *   label = @Translation("Event List API"),
  *   uri_paths = {
- *     "canonical" = "/api/v1/eventlist",
+ *     "canonical" = "/api/v1/event-list",
  *     "create" = "/api/v1/add-event"
  *   }
  * )

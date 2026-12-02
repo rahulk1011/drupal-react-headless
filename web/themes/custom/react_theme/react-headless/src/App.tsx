@@ -18,6 +18,7 @@ import ProjectList from "./components/common/ProjectList";
 import AddProject from "./components/common/AddProject";
 import UserList from "./components/common/UserList";
 import AddTestimonial from "./components/common/AddTestimonial";
+import ScrollToTop from "./components/common/ScrollToTop";
 
 type RouteProps = {
 	children: ReactNode;
@@ -155,6 +156,7 @@ function AppLayout() {
 					/>
 				</Routes>
 			</main>
+			<ScrollToTop />
 			<Footer />
 		</div>
 	);

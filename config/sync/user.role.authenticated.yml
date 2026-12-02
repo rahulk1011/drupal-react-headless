@@ -5,6 +5,7 @@ dependencies:
   config:
     - filter.format.basic_html
     - rest.resource.client_list_rest
+    - rest.resource.eventlist_rest
     - rest.resource.language_list_rest
     - rest.resource.project_details_rest
     - rest.resource.taskdetail_rest
@@ -34,6 +35,7 @@ permissions:
   - 'delete own files'
   - 'post comments'
   - 'restful get client_list_rest'
+  - 'restful get eventlist_rest'
   - 'restful get language_list_rest'
   - 'restful get project_details_rest'
   - 'restful get taskdetail_rest'
