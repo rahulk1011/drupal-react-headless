@@ -250,6 +250,6 @@ export const addTestimonial = async (testimonialData) => {
 
 // Event List
 export const getEventList = async () =>
-  API_URL.get("/api/v1/eventlist?_format=json");
+  API_URL.get("/api/v1/event-list?_format=json");
 
 export default API_URL;

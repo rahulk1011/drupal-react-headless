@@ -91,33 +91,41 @@ export default function EventList() {
               const date = parseEventDate(event.event_date);
               return (
                 <div key={event.id} className="event-item">
-                  <div className="event-content">
+                  <div className="event-wrapper">
                     <h3>{event.title}</h3>
-                    <p>{stripHtml(event.description)}</p>
-                    <div className="event-meta">
-                      <p>{event.location}</p>
-                      <p>
-                        <span>Max attendees:</span> {event.max_attendees}
-                      </p>
-                      <p>
-                        <span>By</span> {event.author}
-                      </p>
+                    <div className="event-details">
+                      <div className="event-content">
+                        <p>{stripHtml(event.description)}</p>
+                        <div className="event-meta">
+                          <p>{event.location}</p>
+                          <p>
+                            <span>Max attendees:</span> {event.max_attendees}
+                          </p>
+                          <p>
+                            <span>By</span> {event.author}
+                          </p>
+                        </div>
+                      </div>
+                      {date && (
+                        <div
+                          className="event-date-badge"
+                          aria-label={event.event_date}
+                        >
+                          <span className="event-date-day">
+                            {date.getDate()}
+                          </span>
+                          <span className="event-date-month">
+                            {date.toLocaleDateString(undefined, {
+                              month: "short",
+                            })}
+                          </span>
+                          <span className="event-date-year">
+                            {date.getFullYear()}
+                          </span>
+                        </div>
+                      )}
                     </div>
                   </div>
-                  {date && (
-                    <div
-                      className="event-date-badge"
-                      aria-label={event.event_date}
-                    >
-                      <span className="event-date-day">{date.getDate()}</span>
-                      <span className="event-date-month">
-                        {date.toLocaleDateString(undefined, { month: "short" })}
-                      </span>
-                      <span className="event-date-year">
-                        {date.getFullYear()}
-                      </span>
-                    </div>
-                  )}
                 </div>
               );
             })}
