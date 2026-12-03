@@ -887,6 +887,10 @@
 	border-radius: var(--radius-lg);
 }
 
+.event-wrapper {
+	width: 100%;
+}
+
 .event-wrapper h3 {
 	margin: 0 auto 24px;
 	font-size: 24px;
@@ -937,8 +941,8 @@
 
 .event-date-badge {
 	flex-shrink: 0;
-	width: 160px;
-	height: 160px;
+	width: 120px;
+	height: 120px;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -949,14 +953,14 @@
 }
 
 .event-date-day {
-	font-size: 56px;
+	font-size: 40px;
 	font-weight: 700;
 	line-height: 1;
 }
 
 .event-date-month,
 .event-date-year {
-	font-size: 18px;
+	font-size: 16px;
 	text-transform: uppercase;
 	letter-spacing: 1px;
 }
@@ -968,6 +972,11 @@
 
 	.event-item {
 		padding: 24px 64px;
+	}
+
+	.event-meta {
+		flex-direction: column;
+		gap: 8px;
 	}
 }
 
@@ -1006,44 +1015,37 @@
 	.event-meta {
 		justify-content: center;
 	}
-
-	.event-date-badge {
-		width: 120px;
-		height: 120px;
-	}
-
-	.event-date-day {
-		font-size: 40px;
-	}
 }
 
 @media (max-width: 600px) {
 	.event-meta {
-		flex-direction: column;
-		gap: 0;
+		gap: 4px;
 	}
 }
 
 /* --- SCROLL TO TOP --- */
 .scroll-to-top {
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
   position: fixed;
   bottom: 32px;
   right: 4%;
   z-index: 1000;
-  width: 45px;
-  height: 45px;
+  width: 40px;
+  height: 40px;
   border: none;
   border-radius: 50%;
-  background-color: #007bff;
-  color: white;
-  font-size: 20px;
+  background-color: var(--color-secondary-light);
+  color: var(--color-primary);
+  font-size: 24px;
   cursor: pointer;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .scroll-to-top:hover {
-  background-color: #0056b3;
+  background-color: var(--color-status-completed);
   transform: translateY(-2px);
 }
 

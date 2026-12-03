@@ -8,11 +8,14 @@ the overall architecture, API endpoints, and setup instructions.
 
 ```bash
 npm install
-npm run dev      # standalone dev server at http://localhost:5173, reads
-                 # VITE_DRUPAL_API_URL from .env (copy from .env.example)
-npm run build    # production build → ../js/app.js + ../css/app.css,
-                 # picked up by react_theme.libraries.yml
+npm run dev
+npm run build
 npm run lint
+# For Windows & WSL Setup
+# URL: https://drupal-react-headless.ddev.site:5174/
+# ddev exec -d /var/www/html/web/themes/custom/react_theme/react-headless rm -rf node_modules
+# ddev exec -d /var/www/html/web/themes/custom/react_theme/react-headless npm install
+# ddev exec -d /var/www/html/web/themes/custom/react_theme/react-headless npm run dev
 ```
 
 ## Structure
