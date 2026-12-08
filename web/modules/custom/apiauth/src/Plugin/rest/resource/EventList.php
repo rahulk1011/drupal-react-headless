@@ -65,14 +65,18 @@ class EventList extends ResourceBase {
 
 			$event_list_data = [];
 			foreach ($event_nodes as $node) {
+				$owner = $node->getOwner();
+				// Safely check if the user exists and has the custom fields
+				$first_name = $owner->get('field_firstname')->value ?? '';
+				$last_name = $owner->get('field_lastname')->value ?? '';
 				$event_list_data[] = [
 					'id' => $node->id(),
 					'title' => $node->getTitle(),
-					'description' => $node->get('field_description')->value ?? '',
+					'description' => strip_tags($node->get('field_description')->value ?? ''),
 					'event_date' => $node->get('field_event_date')->value ?? '',
 					'location' => $node->get('field_location')->value ?? '',
 					'max_attendees' => (int) ($node->get('field_max_attendees')->value ?? 0),
-					'author' => $node->getOwner()->getDisplayName(),
+					'author' => $first_name . ' ' . $last_name,
 				];
 			}
 
