@@ -11,3 +11,10 @@ content_translate.batch_form:
   parent: content_translate.settings
   route_name: content_translate.batch_form
   weight: 10
+
+content_translate.agent_translate:
+  title: 'AI translation agent'
+  description: 'Translate content with an AI provider, preview the results and save them as drafts.'
+  parent: content_translate.settings
+  route_name: content_translate.agent_translate
+  weight: 20

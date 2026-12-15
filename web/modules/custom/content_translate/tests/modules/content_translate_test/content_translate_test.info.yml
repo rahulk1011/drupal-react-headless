@@ -1,0 +1,8 @@
+name: 'Content Translate test'
+type: module
+description: 'Provides a deterministic fake AI provider for Content Translate tests.'
+package: Testing
+hidden: true
+core_version_requirement: ^10 || ^11
+dependencies:
+  - content_translate:content_translate

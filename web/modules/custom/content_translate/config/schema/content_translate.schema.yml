@@ -54,3 +54,117 @@ content_translate.translator.azure_translator:
     api_key:
       type: string
       label: 'API key'
+
+content_translate.translator.claude:
+  type: mapping
+  label: 'Anthropic Claude provider settings'
+  mapping:
+    api_key:
+      type: string
+      label: 'API key (prefer settings.php or ANTHROPIC_API_KEY)'
+    endpoint:
+      type: string
+      label: 'API endpoint'
+    model:
+      type: string
+      label: 'Model ID'
+    effort:
+      type: string
+      label: 'Effort'
+    max_tokens:
+      type: integer
+      label: 'Maximum output tokens'
+    timeout:
+      type: integer
+      label: 'Request timeout in seconds'
+    max_retries:
+      type: integer
+      label: 'Retries'
+
+content_translate.translator.gemini:
+  type: mapping
+  label: 'Google Gemini provider settings'
+  mapping:
+    api_key:
+      type: string
+      label: 'API key (prefer settings.php or GEMINI_API_KEY)'
+    endpoint:
+      type: string
+      label: 'API base URL'
+    model:
+      type: string
+      label: 'Model ID'
+    thinking_level:
+      type: string
+      label: 'Thinking level'
+    max_tokens:
+      type: integer
+      label: 'Maximum output tokens'
+    timeout:
+      type: integer
+      label: 'Request timeout in seconds'
+    max_retries:
+      type: integer
+      label: 'Retries'
+
+content_translate.agent_settings:
+  type: config_object
+  label: 'Content Translate AI agent settings'
+  mapping:
+    provider:
+      type: string
+      label: 'Provider plugin ID used by the agent (e.g. claude, gemini)'
+    default_source_langcode:
+      type: string
+      label: 'Default source langcode, or auto'
+    default_target_langcodes:
+      type: sequence
+      label: 'Default target langcodes'
+      sequence:
+        type: string
+        label: 'Langcode'
+    bundles:
+      type: sequence
+      label: 'Node bundles enabled for the agent'
+      sequence:
+        type: string
+        label: 'Bundle'
+    fields:
+      type: sequence
+      label: 'Fields per bundle (empty list means all eligible fields)'
+      sequence:
+        type: sequence
+        label: 'Field names'
+        sequence:
+          type: string
+          label: 'Field name'
+    verify_source_language:
+      type: boolean
+      label: 'Verify source language with the provider'
+    language_mismatch:
+      type: string
+      label: 'Behaviour on language mismatch (warn or skip)'
+    retranslate_outdated:
+      type: boolean
+      label: 'Retranslate translations flagged outdated'
+    auto_save_draft:
+      type: boolean
+      label: 'Save queued results as drafts automatically'
+    draft_moderation_state:
+      type: string
+      label: 'Moderation state for drafts'
+    max_chars_per_request:
+      type: integer
+      label: 'Characters per provider request'
+    repair_attempts:
+      type: integer
+      label: 'Repair attempts for rejected segments'
+    batch_limit:
+      type: integer
+      label: 'Maximum content items per run'
+    glossary:
+      type: string
+      label: 'Glossary'
+    instructions:
+      type: string
+      label: 'Style instructions'
