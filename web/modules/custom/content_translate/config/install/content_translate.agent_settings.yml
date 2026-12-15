@@ -1,0 +1,15 @@
+provider: claude
+default_source_langcode: auto
+default_target_langcodes: {  }
+bundles: {  }
+fields: {  }
+verify_source_language: true
+language_mismatch: warn
+retranslate_outdated: false
+auto_save_draft: false
+draft_moderation_state: draft
+max_chars_per_request: 12000
+repair_attempts: 1
+batch_limit: 50
+glossary: ''
+instructions: ''

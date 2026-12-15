@@ -5,6 +5,9 @@
  * Install/uninstall hooks for Content Translate.
  */
 
+use Drupal\Component\Serialization\Yaml;
+use Drupal\content_translate\AI\AiTranslatorPluginBase;
+
 /**
  * Implements hook_requirements().
  */
@@ -23,7 +26,171 @@ function content_translate_requirements($phase) {
         'severity' => REQUIREMENT_WARNING,
       ];
     }
+
+    // AI agent: warn when the selected LLM provider has no API key.
+    $agent_provider = \Drupal::config('content_translate.agent_settings')->get('provider');
+    $manager = \Drupal::service('plugin.manager.content_translate_translator');
+    if ($agent_provider && $manager->hasDefinition($agent_provider)) {
+      $plugin = $manager->createInstance($agent_provider);
+      if ($plugin instanceof AiTranslatorPluginBase) {
+        $label = $plugin->getPluginDefinition()['label'];
+        $has_key = $plugin->hasApiKey();
+        $requirements['content_translate_ai_key'] = [
+          'title' => t('Content Translate: @provider API key', ['@provider' => $label]),
+          'value' => $has_key ? t('Configured') : t('Missing'),
+          'severity' => $has_key ? REQUIREMENT_OK : REQUIREMENT_WARNING,
+        ];
+        if (!$has_key) {
+          $requirements['content_translate_ai_key']['description'] = t('Set the key in settings.php, as an environment variable, or on the agent settings page. See the README for the setting names.');
+        }
+        elseif ($plugin->isApiKeyFromConfig()) {
+          $requirements['content_translate_ai_key']['description'] = t('The key is stored in configuration and will be included in configuration exports. Consider moving it to settings.php.');
+        }
+      }
+    }
   }
 
   return $requirements;
+}
+
+/**
+ * Implements hook_schema().
+ */
+function content_translate_schema() {
+  $schema['content_translate_agent_item'] = [
+    'description' => 'AI translation work items: one per entity and target language, holding the preview until it is saved as a draft.',
+    'fields' => [
+      'id' => [
+        'type' => 'serial',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'entity_type' => [
+        'type' => 'varchar_ascii',
+        'length' => 32,
+        'not null' => TRUE,
+        'default' => '',
+      ],
+      'entity_id' => [
+        'type' => 'varchar_ascii',
+        'length' => 128,
+        'not null' => TRUE,
+        'default' => '',
+      ],
+      'source_langcode' => [
+        'type' => 'varchar_ascii',
+        'length' => 12,
+        'not null' => TRUE,
+        'default' => '',
+      ],
+      'target_langcode' => [
+        'type' => 'varchar_ascii',
+        'length' => 12,
+        'not null' => TRUE,
+        'default' => '',
+      ],
+      'status' => [
+        'type' => 'varchar_ascii',
+        'length' => 16,
+        'not null' => TRUE,
+        'default' => 'queued',
+      ],
+      'provider' => [
+        'type' => 'varchar_ascii',
+        'length' => 64,
+        'not null' => TRUE,
+        'default' => '',
+      ],
+      'source_hash' => [
+        'type' => 'varchar_ascii',
+        'length' => 64,
+        'not null' => TRUE,
+        'default' => '',
+      ],
+      'data' => [
+        'description' => 'JSON: segments, warnings, options.',
+        'type' => 'text',
+        'size' => 'big',
+        'not null' => FALSE,
+      ],
+      'message' => [
+        'type' => 'text',
+        'not null' => FALSE,
+      ],
+      'revision_id' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => FALSE,
+      ],
+      'uid' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 0,
+      ],
+      'created' => [
+        'type' => 'int',
+        'not null' => TRUE,
+        'default' => 0,
+      ],
+      'changed' => [
+        'type' => 'int',
+        'not null' => TRUE,
+        'default' => 0,
+      ],
+    ],
+    'primary key' => ['id'],
+    'indexes' => [
+      'entity_target' => ['entity_type', 'entity_id', 'target_langcode'],
+      'status' => ['status'],
+    ],
+  ];
+  return $schema;
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function content_translate_uninstall() {
+  \Drupal::queue('content_translate_agent')->deleteQueue();
+}
+
+/**
+ * Create the AI agent item table.
+ */
+function content_translate_update_10001() {
+  $schema = \Drupal::database()->schema();
+  if (!$schema->tableExists('content_translate_agent_item')) {
+    $schema->createTable('content_translate_agent_item', content_translate_schema()['content_translate_agent_item']);
+  }
+}
+
+/**
+ * Install AI agent settings and Claude provider defaults.
+ */
+function content_translate_update_10002() {
+  $path = \Drupal::service('extension.list.module')->getPath('content_translate') . '/config/install/';
+
+  $agent = \Drupal::configFactory()->getEditable('content_translate.agent_settings');
+  if ($agent->isNew()) {
+    $agent->setData(Yaml::decode(file_get_contents($path . 'content_translate.agent_settings.yml')))->save();
+  }
+
+  $settings = \Drupal::configFactory()->getEditable('content_translate.settings');
+  if (!$settings->get('translators.claude')) {
+    $defaults = Yaml::decode(file_get_contents($path . 'content_translate.settings.yml'));
+    $settings->set('translators.claude', $defaults['translators']['claude'])->save();
+  }
+}
+
+/**
+ * Add Google Gemini provider defaults.
+ */
+function content_translate_update_10003() {
+  $settings = \Drupal::configFactory()->getEditable('content_translate.settings');
+  if (!$settings->get('translators.gemini')) {
+    $path = \Drupal::service('extension.list.module')->getPath('content_translate') . '/config/install/';
+    $defaults = Yaml::decode(file_get_contents($path . 'content_translate.settings.yml'));
+    $settings->set('translators.gemini', $defaults['translators']['gemini'])->save();
+  }
 }

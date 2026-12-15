@@ -13,3 +13,36 @@ content_translate.batch_form:
     _title: 'Translate content'
   requirements:
     _permission: 'translate content via content translate'
+
+content_translate.agent_translate:
+  path: '/admin/config/regional/content-translate/agent'
+  defaults:
+    _form: '\Drupal\content_translate\Form\AgentTranslateForm'
+    _title: 'AI translation agent'
+  requirements:
+    _permission: 'translate content via content translate'
+
+content_translate.agent_review:
+  path: '/admin/config/regional/content-translate/agent/review'
+  defaults:
+    _controller: '\Drupal\content_translate\Controller\AgentReviewController::listing'
+    _title: 'Review AI translations'
+  requirements:
+    _permission: 'translate content via content translate'
+
+content_translate.agent_review_item:
+  path: '/admin/config/regional/content-translate/agent/review/{item_id}'
+  defaults:
+    _form: '\Drupal\content_translate\Form\AgentReviewItemForm'
+    _title_callback: '\Drupal\content_translate\Form\AgentReviewItemForm::title'
+  requirements:
+    _permission: 'translate content via content translate'
+    item_id: '\d+'
+
+content_translate.agent_settings:
+  path: '/admin/config/regional/content-translate/agent/settings'
+  defaults:
+    _form: '\Drupal\content_translate\Form\AgentSettingsForm'
+    _title: 'AI translation agent settings'
+  requirements:
+    _permission: 'administer content translate'

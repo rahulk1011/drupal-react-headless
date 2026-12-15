@@ -98,3 +98,52 @@ pricing/quota terms before relying on them, as these change over time.
 - This module translates **content values**, not field labels, menus,
   views, or configuration strings — use core's Interface Translation
   (`locale`) for UI strings.
+
+## AI translation agent (Claude or Gemini)
+
+An AI translation agent runs alongside the classic batch, without changing
+it. It translates a whole content item per request with context (title,
+content type, glossary, style instructions), preserves HTML, links, entity
+and media references, tokens and placeholders, only translates what is new,
+changed or still untranslated, and saves results **only as unpublished
+drafts** after preview.
+
+- Translate: `/admin/config/regional/content-translate/agent`
+  (Analyze without AI calls, Queue for background, or Translate now)
+- Review: `/admin/config/regional/content-translate/agent/review`
+- Settings: `/admin/config/regional/content-translate/agent/settings`
+
+Two AI providers are included: **Anthropic Claude** and **Google Gemini**.
+Pick one under *Agent settings > AI provider*. Both use the same prompt,
+markup protection and validation, so you can switch at any time.
+
+After updating the code on an existing site, run `drush updb`. Keep API keys
+out of configuration (settings.php or environment variables win over the
+key field):
+
+| Provider | settings.php key | Environment variable |
+|---|---|---|
+| Claude | `content_translate_claude_api_key` | `ANTHROPIC_API_KEY` |
+| Gemini | `content_translate_gemini_api_key` | `GEMINI_API_KEY` |
+
+```php
+// settings.php
+$settings['content_translate_claude_api_key'] = getenv('ANTHROPIC_API_KEY');
+$settings['content_translate_gemini_api_key'] = getenv('GEMINI_API_KEY');
+```
+
+Gemini keys come from Google AI Studio. The default Gemini model is
+`gemini-3.8-flash`; `gemini-3.5-flash-lite` is cheaper and `gemini-4-argon`
+is Google's flagship. Google changes model IDs often, so check the Gemini
+models list if a request fails with an unknown-model error.
+
+To add another LLM provider, extend
+`Drupal\content_translate\AI\AiTranslatorPluginBase` and implement
+`requestJson()`, the two API key name methods and
+`buildConfigurationForm()`.
+
+Background jobs run on cron or with
+`drush queue:run content_translate_agent`. Enabling `content_moderation`
+is recommended so AI drafts follow the editorial workflow.
+
+See ARCHITECTURE.md for the design, configuration reference and tests.

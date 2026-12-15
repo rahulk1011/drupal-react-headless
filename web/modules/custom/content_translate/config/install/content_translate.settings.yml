@@ -3,3 +3,19 @@ translators:
   libretranslate:
     api_url: 'https://libretranslate.com/translate'
     api_key: ''
+  claude:
+    api_key: ''
+    endpoint: 'https://api.anthropic.com/v1/messages'
+    model: claude-sonnet-5-5
+    effort: medium
+    max_tokens: 16000
+    timeout: 120
+    max_retries: 3
+  gemini:
+    api_key: ''
+    endpoint: 'https://generativelanguage.googleapis.com/v1beta'
+    model: gemini-3.8-flash
+    thinking_level: ''
+    max_tokens: 16000
+    timeout: 120
+    max_retries: 3

@@ -7,3 +7,26 @@ content_translate.batch_form_tab:
   title: 'Translate content'
   route_name: content_translate.batch_form
   base_route: content_translate.settings
+
+content_translate.agent_tab:
+  title: 'AI translation agent'
+  route_name: content_translate.agent_translate
+  base_route: content_translate.settings
+
+content_translate.agent_translate_subtab:
+  title: 'Translate'
+  route_name: content_translate.agent_translate
+  parent_id: content_translate.agent_tab
+  weight: 0
+
+content_translate.agent_review_subtab:
+  title: 'Review'
+  route_name: content_translate.agent_review
+  parent_id: content_translate.agent_tab
+  weight: 10
+
+content_translate.agent_settings_subtab:
+  title: 'Agent settings'
+  route_name: content_translate.agent_settings
+  parent_id: content_translate.agent_tab
+  weight: 20

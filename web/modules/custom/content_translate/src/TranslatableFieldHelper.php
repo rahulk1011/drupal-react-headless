@@ -63,6 +63,39 @@ class TranslatableFieldHelper {
   ];
 
   /**
+   * Field types handled by the AI agent, and the properties to translate.
+   *
+   * Value TRUE means the property may contain HTML. Formatted text values
+   * whose text format is 'plain_text' are treated as plain text at runtime.
+   * Only human-readable properties are listed: link URIs, image/file
+   * targets and entity reference target IDs are never sent to a provider.
+   *
+   * @var array<string, array<string, bool>>
+   */
+  protected static $agentPropertyMap = [
+    'string' => ['value' => FALSE],
+    'string_long' => ['value' => FALSE],
+    'text' => ['value' => TRUE],
+    'text_long' => ['value' => TRUE],
+    'text_with_summary' => ['value' => TRUE, 'summary' => TRUE],
+    'link' => ['title' => FALSE],
+    'image' => ['alt' => FALSE, 'title' => FALSE],
+  ];
+
+  /**
+   * Extra field names the agent never translates.
+   *
+   * @var string[]
+   */
+  protected static $agentExcludedFieldNames = [
+    'revision_log',
+    'revision_log_message',
+    'moderation_state',
+    'default_langcode',
+    'revision_translation_affected',
+  ];
+
+  /**
    * Constructs the helper.
    */
   public function __construct(
@@ -124,6 +157,56 @@ class TranslatableFieldHelper {
       $options[$id] = $info['label'];
     }
     return $options;
+  }
+
+  /**
+   * Gets fields the AI agent can translate, with their properties.
+   *
+   * Unlike getTranslatableFields() (used by the classic batch and left
+   * unchanged), this also covers link titles and image alt/title texts and
+   * reports per-property HTML handling.
+   *
+   * @param string $entity_type_id
+   *   The entity type ID.
+   * @param string $bundle
+   *   The bundle.
+   * @param string[] $allowed
+   *   Optional allow-list of field names. Empty means all eligible fields.
+   *
+   * @return array<string, array{label: string, type: string, properties: array<string, bool>}>
+   *   Eligible fields keyed by field name.
+   */
+  public function getAgentFieldMap($entity_type_id, $bundle, array $allowed = []) {
+    $definitions = $this->entityFieldManager->getFieldDefinitions($entity_type_id, $bundle);
+    $fields = [];
+
+    foreach ($definitions as $field_name => $definition) {
+      if ($allowed && !in_array($field_name, $allowed, TRUE)) {
+        continue;
+      }
+      if (in_array($field_name, static::$excludedFieldNames, TRUE)
+        || in_array($field_name, static::$agentExcludedFieldNames, TRUE)
+        || str_starts_with($field_name, 'content_translation_')) {
+        continue;
+      }
+      $type = $definition->getType();
+      if (!isset(static::$agentPropertyMap[$type])) {
+        continue;
+      }
+      if ($definition->isComputed() || $definition->isReadOnly()) {
+        continue;
+      }
+      if (!$definition->isTranslatable()) {
+        continue;
+      }
+      $fields[$field_name] = [
+        'label' => (string) $definition->getLabel(),
+        'type' => $type,
+        'properties' => static::$agentPropertyMap[$type],
+      ];
+    }
+
+    return $fields;
   }
 
 }

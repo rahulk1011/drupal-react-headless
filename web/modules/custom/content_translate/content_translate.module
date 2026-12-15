@@ -5,16 +5,66 @@
  * Contains hooks for the Content Translate module.
  */
 
+use Drupal\Core\Entity\ContentEntityInterface;
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\Core\Url;
+
 /**
  * Implements hook_help().
  */
-function content_translate_help($route_name, \Drupal\Core\Routing\RouteMatchInterface $route_match) {
+function content_translate_help($route_name, RouteMatchInterface $route_match) {
   switch ($route_name) {
     case 'help.page.content_translate':
     case 'content_translate.settings':
       return '<p>' . t('Content Translate lets you batch-translate node and custom block content into other languages configured on this site, using an external translation API (LibreTranslate by default). Configure the API provider under Settings, then run jobs from the Translate content page. Note: the target content types / block types and languages must first be enabled for translation at <a href=":url">Content language settings</a>.', [
         ':url' => '/admin/config/regional/content-language',
       ]) . '</p>';
+
+    case 'content_translate.agent_translate':
+      return '<p>' . t('The AI translation agent translates only what is new, changed or still untranslated, preserves markup, links, media and tokens, and stores results for review. Use <em>Analyze</em> to see what would be translated without calling the provider. Translations are saved only as unpublished drafts.') . '</p>';
+
+    case 'content_translate.agent_review':
+      return '<p>' . t('Preview AI translations side by side with the source, then save them as unpublished drafts or discard them. Publishing is always a manual editorial step.') . '</p>';
   }
   return NULL;
+}
+
+/**
+ * Implements hook_entity_operation().
+ *
+ * Adds an "AI translate" operation to nodes of agent-enabled content types.
+ */
+function content_translate_entity_operation(EntityInterface $entity) {
+  $operations = [];
+  if ($entity->getEntityTypeId() !== 'node' || !\Drupal::currentUser()->hasPermission('translate content via content translate')) {
+    return $operations;
+  }
+  $bundles = \Drupal::config('content_translate.agent_settings')->get('bundles') ?: [];
+  if (in_array($entity->bundle(), $bundles, TRUE)) {
+    $operations['content_translate_agent'] = [
+      'title' => t('AI translate'),
+      'url' => Url::fromRoute('content_translate.agent_translate', [], ['query' => ['node' => $entity->id()]]),
+      'weight' => 60,
+    ];
+  }
+  return $operations;
+}
+
+/**
+ * Implements hook_entity_delete().
+ */
+function content_translate_entity_delete(EntityInterface $entity) {
+  if ($entity instanceof ContentEntityInterface && $entity->isTranslatable()) {
+    \Drupal::service('content_translate.agent.item_storage')->deleteForEntity($entity->getEntityTypeId(), $entity->id());
+  }
+}
+
+/**
+ * Implements hook_entity_translation_delete().
+ */
+function content_translate_entity_translation_delete(EntityInterface $translation) {
+  if ($translation instanceof ContentEntityInterface) {
+    \Drupal::service('content_translate.agent.item_storage')->deleteForEntity($translation->getEntityTypeId(), $translation->id(), $translation->language()->getId());
+  }
 }

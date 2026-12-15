@@ -6,6 +6,7 @@ use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Config\TypedConfigManagerInterface;
+use Drupal\content_translate\Agent\AgentProviderResolver;
 use Drupal\content_translate\TranslatorPluginManager;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
@@ -106,6 +107,12 @@ class SettingsForm extends ConfigFormBase {
     $provider_values = $form_state->getValue('provider_settings') ?: [];
 
     $config = $this->config('content_translate.settings');
+
+    // Password fields (e.g. the Claude API key) are submitted empty unless
+    // re-entered: keep the stored secret instead of wiping it.
+    $plugin = $this->pluginManager->createInstance($active_translator);
+    $provider_values = AgentProviderResolver::mergeSecrets($plugin, $provider_values, $config->get('translators.' . $active_translator) ?: []);
+
     $config->set('active_translator', $active_translator);
     $config->set('translators.' . $active_translator, $provider_values);
     $config->save();
