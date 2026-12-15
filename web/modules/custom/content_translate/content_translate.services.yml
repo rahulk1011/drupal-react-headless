@@ -10,3 +10,61 @@ services:
   content_translate.translator_service:
     class: Drupal\content_translate\ContentTranslatorService
     arguments: ['@plugin.manager.content_translate_translator', '@config.factory', '@content_translate.field_helper', '@logger.factory']
+
+  # --- AI translation agent -------------------------------------------------
+
+  logger.channel.content_translate:
+    parent: logger.channel_base
+    arguments: ['content_translate']
+
+  content_translate.agent.preserver:
+    class: Drupal\content_translate\Agent\ContentPreserver
+
+  content_translate.agent.validator:
+    class: Drupal\content_translate\Agent\TranslationValidator
+
+  content_translate.agent.segment_extractor:
+    class: Drupal\content_translate\Agent\SegmentExtractor
+    arguments: ['@content_translate.field_helper']
+
+  content_translate.agent.item_storage:
+    class: Drupal\content_translate\Agent\TranslationItemStorage
+    arguments: ['@database', '@datetime.time', '@current_user']
+
+  content_translate.agent.provider_resolver:
+    class: Drupal\content_translate\Agent\AgentProviderResolver
+    arguments: ['@plugin.manager.content_translate_translator', '@config.factory']
+
+  content_translate.agent.language_detector:
+    class: Drupal\content_translate\Agent\LanguageDetectionService
+    arguments: ['@language_manager', '@content_translate.agent.provider_resolver', '@logger.channel.content_translate']
+
+  content_translate.agent.draft_writer:
+    class: Drupal\content_translate\Agent\DraftTranslationWriter
+    arguments:
+      - '@entity_type.manager'
+      - '@content_translation.manager'
+      - '@datetime.time'
+      - '@config.factory'
+      - '@content_translate.agent.segment_extractor'
+      - '@?content_moderation.moderation_information'
+
+  content_translate.agent:
+    class: Drupal\content_translate\Agent\TranslationAgent
+    arguments:
+      - '@entity_type.manager'
+      - '@language_manager'
+      - '@config.factory'
+      - '@content_translate.agent.provider_resolver'
+      - '@content_translate.agent.preserver'
+      - '@content_translate.agent.validator'
+      - '@content_translate.agent.segment_extractor'
+      - '@content_translate.agent.language_detector'
+      - '@content_translate.agent.item_storage'
+      - '@content_translate.agent.draft_writer'
+      - '@content_translation.manager'
+      - '@content_translate.field_helper'
+      - '@queue'
+      - '@current_user'
+      - '@account_switcher'
+      - '@logger.channel.content_translate'

@@ -9,3 +9,4 @@ dependencies:
   - drupal:locale
   - drupal:node
   - drupal:block_content
+configure: content_translate.settings
